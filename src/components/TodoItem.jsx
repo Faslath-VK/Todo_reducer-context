@@ -14,12 +14,16 @@ const TodoItem = ({ todo }) => {
       setIsEditing(false);
     }
   };
+   const formattedDate = new Date(todo.date).toLocaleString("en-US", {
+    dateStyle: "medium",
+    timeStyle: "short",
+  });
   return (
     <li
       className={`flex flex-col gap-2 p-3 border rounded mb-2 bg-gray-600 shadow ${
         todo.status === "completed"
-          ? "bg-gray-200 line-through text-gray-500"
-          : ""
+          ? " line-through text-gray-400"
+          : "text-white"
       }`}
     >
       {isEditing ? (
@@ -53,22 +57,33 @@ const TodoItem = ({ todo }) => {
         <>
           <div className="flex justify-between items-center">
             <div>
-              <h3>{todo.name}</h3>
-              {todo.details && <p>{todo.details}</p>}
+              <h3 className="text-lg">{todo.name}</h3>
+              {todo.details && <p className="text-gray-300">{todo.details}</p>}
+               <p className="text-xs text-gray-400 mt-1">
+                {todo.status === "completed" ? "Completed on" : "Last updated"}:{" "}
+                {formattedDate}
+              </p>
             </div>
-            <div>
-              <button onClick={() => toggleTodo(todo.id)}>
-                {todo.status === "pending" ? "pending" : "Completed"}
+            <div >
+              <button
+                onClick={() => toggleTodo(todo.id)}
+                className={`px-3 py-1 rounded-full text-sm font-medium transition ${
+                  todo.status === "pending"
+                    ? "bg-gray-400 text-black hover:bg-gray-600 hover:text-white"
+                    : "bg-blue-200 text-black hover:bg-blue-400"
+                }`}
+              >
+                {todo.status === "pending" ? "Pending" : "Completed"}
               </button>
               <button
                 onClick={() => setIsEditing(true)}
-                className="px-2 py-1 rounded"
+                className="px-2 py-1 rounded text-black hover:text-white"
               >
                 <FiEdit />
               </button>
               <button
                 onClick={() => deleteTodo(todo.id)}
-                className="px-2 py-1 rounded"
+                className="px-2 py-1 rounded text-black hover:text-white"
               >
                 <FiTrash2 />
               </button>
